@@ -356,3 +356,44 @@
     knopfLaeuft(false);
   });
 })();
+
+/* ------------------------------------------------------------------
+   Spam-Schutz (Cloudflare Turnstile) erst laden, wenn jemand das
+   Formular benutzt (erster Klick, Tipp oder Fokus im Formular).
+   Vorher geht beim Seitenaufruf keine Anfrage an Cloudflare
+   (Datenschutzerklaerung Abschnitt Turnstile). Seiten mit eigenem
+   Lader (Landingpages) setzen window.jmrTurnstileEigen = true.
+   ------------------------------------------------------------------ */
+(function () {
+  if (window.jmrTurnstileEigen) return;
+  if (document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]')) return;
+  var boxen = document.querySelectorAll('.cf-turnstile');
+  if (!boxen.length) return;
+  var formulare = [];
+  boxen.forEach(function (b) {
+    var f = b.closest('form');
+    if (f && formulare.indexOf(f) < 0) formulare.push(f);
+  });
+  if (!formulare.length) return;
+  var geladen = false;
+  var arten = ['pointerdown', 'keydown', 'focusin', 'touchstart'];
+  function laden() {
+    if (geladen) return;
+    geladen = true;
+    formulare.forEach(function (f) {
+      arten.forEach(function (t) { f.removeEventListener(t, laden, true); });
+    });
+    window.jmrTurnstileBereit = function () {
+      document.querySelectorAll('.cf-turnstile').forEach(function (el) {
+        if (!el.childElementCount) turnstile.render(el);
+      });
+    };
+    var sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=jmrTurnstileBereit';
+    sc.async = true;
+    document.head.appendChild(sc);
+  }
+  formulare.forEach(function (f) {
+    arten.forEach(function (t) { f.addEventListener(t, laden, { capture: true, passive: true }); });
+  });
+})();

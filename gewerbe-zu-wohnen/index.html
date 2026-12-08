@@ -10,10 +10,10 @@
 <link rel="preload" href="../fonts/Switzer-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Zweiter Meta-Pixel nur fuer diese Landingpage: Datensatz "JMR Architektur Website" im Portfolio JMR Architektur, verbunden mit dem Werbekonto der KfW-266-Kampagne -->
 <script>window.jmrMetaPixelZusatz='1806674793927212';</script>
-<script src="../js/jmr-consent.js?v=5" defer></script>
+<script src="../js/jmr-consent.js?v=6" defer></script>
 <script src="../js/jmr-faq.js" defer></script>
 <script>window.jmrDankImKasten=true;</script>
-<script src="../js/jmr-formular.js?v=7" defer></script>
+<script src="../js/jmr-formular.js?v=8" defer></script>
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16.png">
@@ -251,6 +251,7 @@ body.leiste-an .wa{opacity:0;visibility:hidden;pointer-events:none}
 .qstep .qnav{flex-direction:row;flex-wrap:wrap;gap:.5rem}
 .qstep .qnav .qnext{flex:1 1 0;min-width:0;width:auto;justify-content:center;padding-left:1rem;padding-right:1rem}
 .qstep .qnav .qwarn{flex-basis:100%}
+.qstep .qnav .qtipp{flex-basis:100%}
 .qsend{display:flex;gap:.5rem}
 .qsend #kfSubmit{flex:1 1 0;min-width:0;justify-content:center}
 .qzur-m{display:inline-flex;align-items:center;justify-content:center;flex:none;width:3.3rem;
@@ -301,6 +302,9 @@ body.leiste-an .wa{opacity:0;visibility:hidden;pointer-events:none}
 .qnext.bereit{animation:qpuls .45s cubic-bezier(.16,1,.3,1) 1}
 @keyframes qpuls{0%{transform:scale(.98)}55%{transform:scale(1.022)}100%{transform:scale(1)}}
 .qwarn{margin:.6rem 0 0;font-size:.84rem;font-weight:600;color:var(--accent-d);text-align:center}
+/* Sachlicher Hinweis bei Antworten, die gegen KfW 266 sprechen (unbeheizt,
+   schon beauftragt). Blockiert nichts, das Weiterklicken bleibt frei. */
+.qtipp{margin:.6rem 0 0;font-size:.84rem;line-height:1.45;color:var(--ink-soft);text-align:center}
 .qopts.fehlt{animation:qwackel .38s ease-in-out 1}
 @keyframes qwackel{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media(prefers-reduced-motion:reduce){.qnext.bereit,.qopts.fehlt{animation:none}}
@@ -706,7 +710,8 @@ main:focus{outline:none}
 .frist{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.5rem;margin-top:1.6rem;padding:1rem 1.5rem 1.05rem 1.15rem;border-radius:16px;
   background:linear-gradient(100deg,rgba(225,98,61,.30),rgba(225,98,61,.12));border:1.5px solid rgba(240,140,105,.75);
   box-shadow:0 18px 40px -22px rgba(225,98,61,.75);animation:fglow 2.6s ease-in-out infinite}
-/* Blickfang: "Nur noch 59 Tage möglich!", Zahl gross in Terrakotta, zaehlt taeglich herunter */
+/* Blickfang: "Nur noch X Tage möglich!", Zahl gross in Terrakotta, zaehlt taeglich herunter.
+   Im HTML steht "wenige", damit ohne Skript keine falsche Zahl erscheint. */
 .frist .fkopf{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15em .3em;font-family:var(--disp);font-weight:700;font-size:clamp(1.7rem,2.5vw,2.15rem);line-height:1.1;letter-spacing:-.02em;color:#F7F5F0}
 .frist .fz{font-size:1.45em;line-height:.9;letter-spacing:-.04em;color:#EC6A42;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(225,98,61,.45)}
 .frist .fsub{font-size:.92rem;line-height:1.35;color:#F0B9A5}
@@ -955,8 +960,8 @@ main:focus{outline:none}
       <div class="lcol-text hin">
         <span class="kicker">Förderung zur Umnutzung von Gewerbe zu Wohnraum</span>
         <h1 class="gh1"><span class="z z-leicht">Bis zu</span><span class="z"><span class="mark">30.000&nbsp;€ Zuschuss<svg class="skizze" viewBox="0 0 300 30" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 11.3C55 9.5 115 10.9 175 9.9C225 9.1 265 10.7 295 9.2"/></svg></span></span><span class="z z-leicht">pro Wohnung.</span></h1>
-        <p class="hero-lead">Beantworten Sie drei kurze Fragen zu Ihrem Objekt. Wir melden uns bei Ihnen und planen mit Ihnen den Weg zur maximalen Förderung.<br><strong class="fett">Kostenlos und unverbindlich.</strong></p>
-        <div class="frist" id="frist" role="note"><b class="fkopf">Nur noch <span class="fz" id="fristZahl">59</span> <span id="fristWort">Tage</span> möglich!</b><span class="fsub">Anträge nur bis 31.12.2026<span class="f-und"> und</span><span class="f-plus">,</span> solange Fördermittel da sind.</span></div>
+        <p class="hero-lead">Beantworten Sie drei kurze Fragen zu Ihrem Objekt. Wir melden uns bei Ihnen und planen mit Ihnen den Weg zur Förderung.<br><strong class="fett">Kostenlos und unverbindlich.</strong></p>
+        <div class="frist" id="frist" role="note"><b class="fkopf">Nur noch <span class="fz" id="fristZahl">wenige</span> <span id="fristWort">Tage</span> möglich!</b><span class="fsub">Anträge nur bis 31.12.2026<span class="f-und"> und</span><span class="f-plus">,</span> solange Fördermittel da sind.</span></div>
         <a class="gpill" href="https://www.google.com/maps?cid=15554166909089199657" target="_blank" rel="noopener" aria-label="5,0 von 5 Sternen bei Google, Bewertungen auf Google ansehen"><span class="gsterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><b>5,0</b><span>bei Google · <span class="lk">4 Bewertungen</span></span></a>
       </div>
 
@@ -1006,6 +1011,7 @@ main:focus{outline:none}
               <div class="qnav">
                 <button class="btn btn-accent qnext" type="button" data-weiter="2" aria-disabled="true">Nächster Schritt <span class="ar">→</span></button>
                 <p class="qwarn" role="status" hidden>Bitte wählen Sie zuerst eine Antwort aus.</p>
+                <p class="qtipp" role="status" data-fuer="lager" hidden>Gefördert werden nur Flächen, die bisher beheizt sind. Ein unbeheiztes Lager, eine Garage oder Scheune fördert KfW 266 nicht. Andere Wege prüfen wir gern.</p>
               </div>
             </div>
 
@@ -1026,6 +1032,7 @@ main:focus{outline:none}
                 <button class="qzur-m" type="button" aria-label="Zurück zur vorigen Frage"><span aria-hidden="true">←</span></button>
                 <button class="btn btn-accent qnext" type="button" data-weiter="3" aria-disabled="true">Nächster Schritt <span class="ar">→</span></button>
                 <p class="qwarn" role="status" hidden>Bitte wählen Sie zuerst eine Antwort aus.</p>
+                <p class="qtipp" role="status" data-fuer="heizung-nein" hidden>Unbeheizte Flächen fördert KfW 266 nicht. Andere Wege prüfen wir gern.</p>
               </div>
             </div>
 
@@ -1049,6 +1056,7 @@ main:focus{outline:none}
                 <button class="qzur-m" type="button" aria-label="Zurück zur vorigen Frage"><span aria-hidden="true">←</span></button>
                 <button class="btn btn-accent qnext" type="button" data-weiter="4" aria-disabled="true">Nächster Schritt <span class="ar">→</span></button>
                 <p class="qwarn" role="status" hidden>Bitte wählen Sie zuerst eine Antwort aus.</p>
+                <p class="qtipp" role="status" data-fuer="beauftragt" hidden>Verträge vor der Zusage sind förderschädlich, außer sie stehen unter aufschiebender Bedingung. Sprechen Sie uns an.</p>
               </div>
             </div>
 
@@ -1072,7 +1080,7 @@ main:focus{outline:none}
                 <span>Werktags binnen 24 Stunden</span>
                 <span>Kostenlos &amp; unverbindlich</span>
               </div>
-              <p class="form-note">Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben zur Bearbeitung der Anfrage zu. Mehr dazu in der <a href="../datenschutz.html" target="_blank" rel="noopener" style="color:var(--steel)">Datenschutzerklärung</a>.</p>
+              <p class="form-note">Wir verwenden Ihre Angaben nur zur Bearbeitung Ihrer Anfrage. Mehr dazu in der <a href="../datenschutz.html" target="_blank" rel="noopener" style="color:var(--steel)">Datenschutzerklärung</a>.</p>
               <div id="kfStatus" class="kf-status" style="display:none"></div>
             </div>
             </div>
@@ -1139,43 +1147,43 @@ main:focus{outline:none}
       <div class="kfw-intro fade">
         <span class="badge">Förderung · KfW 266 &amp; 261</span>
         <h2>Zwei Programme, die <em>ineinandergreifen</em>.</h2>
-        <p>Wenn Sie Gewerbe in Wohnraum umwandeln, gibt es gleich zwei passende Förderungen. Wir planen die Umnutzung so, dass beide greifen.</p>
+        <p>Wenn Sie Gewerbe in Wohnraum umwandeln, gibt es gleich zwei passende Förderungen. In vielen Fällen lassen sich beide Programme kombinieren. Wir prüfen das für Ihr Objekt.</p>
         <ul class="li">
           <li><b>+</b> Bauantrag und Nutzungsänderung für die geplanten Wohneinheiten</li>
           <li><b>+</b> Energiekonzept und Nachweis Effizienzhaus 85 EE</li>
-          <li><b>+</b> Förderabwicklung über einen gelisteten Energieeffizienz-Experten</li>
+          <li><b>+</b> Bestätigung zum Antrag über einen gelisteten Energieeffizienz-Experten</li>
         </ul>
       </div>
       <div class="kfw-cards fade d1">
         <div class="fcard lead">
           <div class="ftop"><span class="fno">KfW 266 · Zuschuss</span></div>
           <div class="fbig">bis 30.000&nbsp;€</div>
-          <div class="fsub">je neuer Wohneinheit, das sind 30 Prozent der förderfähigen Kosten als direkter Zuschuss. Für neuen Wohnraum aus bestehender Gewerbefläche. Der Zuschuss ist befristet, Anträge sind bis zum 31. Dezember 2026 möglich.</div>
+          <div class="fsub">je neuer Wohneinheit, das sind 30 Prozent von höchstens 100.000&nbsp;€ förderfähigen Kosten als direkter Zuschuss. Für neuen Wohnraum aus bestehender Gewerbefläche. Der Zuschuss ist befristet. Anträge sind längstens bis 31.&nbsp;Dezember 2026 möglich und nur, solange Haushaltsmittel verfügbar sind.</div>
         </div>
         <div class="fcard alt">
           <div class="ftop"><span class="fno">KfW 261 · Kredit</span></div>
           <div class="fbig">bis 150.000&nbsp;€</div>
-          <div class="fsub">je Wohneinheit als zinsgünstiger Kredit für die energetische Qualität des fertigen Wohngebäudes; ein Tilgungszuschuss ist je nach erreichter Effizienzhaus-Stufe (ab EH&nbsp;55&nbsp;EE) möglich.</div>
+          <div class="fsub">je Wohneinheit als zinsgünstiger Kredit für die energetische Qualität des fertigen Wohngebäudes. Ein Tilgungszuschuss ist je nach Effizienzhaus-Stufe und Bonus möglich, bei EH&nbsp;85&nbsp;EE gibt es keinen.</div>
         </div>
       </div>
     </div>
-    <p class="fnote fnote-center">Stand August 2026. Angaben ohne Gewähr, maßgeblich sind die Bedingungen&nbsp;der&nbsp;KfW. Ob, in welcher Höhe und in welcher Kombination eine Förderung möglich ist, hängt vom Einzelfall ab.</p>
+    <p class="fnote fnote-center">Stand Dezember 2026. Angaben ohne Gewähr, maßgeblich sind die Bedingungen&nbsp;der&nbsp;KfW. Ob, in welcher Höhe und in welcher Kombination eine Förderung möglich ist, hängt vom Einzelfall ab.</p>
   </div>
 </section>
 
 <!-- ABLAUF -->
 <section id="ablauf">
   <div class="container">
-    <div class="sh c fade"><span class="kicker c">Schritt für Schritt</span><h2>So läuft es bei uns.</h2><p>Ein fester Ansprechpartner vom Erstgespräch bis zum Verwendungsnachweis. Planung, Energie und Förderung aus einer Hand, mit einem Ziel: <b>die maximale Förderung für Ihr Projekt.</b></p></div>
+    <div class="sh c fade"><span class="kicker c">Schritt für Schritt</span><h2>So läuft es bei uns.</h2><p>Ein fester Ansprechpartner vom Erstgespräch bis zum Verwendungsnachweis. Planung, Energie und Förderung aus einer Hand, mit einem Ziel: <b>die passende Förderung für Ihr Projekt.</b></p></div>
     <div class="flow" id="flow">
       <div class="flow-rail"></div>
       <div class="fstep left"><div class="fhead"><span class="sidx">01</span><span class="stitle">Erstgespräch</span></div><p>Wir schauen uns Ihr Objekt und Ihr Vorhaben individuell an und sagen Ihnen direkt, ob KfW 266 grundsätzlich passt. Kostenlos und unverbindlich.</p></div>
-      <div class="fstep right"><div class="fhead"><span class="sidx">02</span><span class="stitle">Maximale Förderung planen</span></div><p>Wir prüfen, ob Wohnen zulässig ist und planen Grundrisse und Energiekonzept so, dass Sie das Maximum an Förderung herausholen.</p></div>
-      <div class="fstep left"><div class="fhead"><span class="sidx">03</span><span class="stitle">Antrag bei der KfW</span></div><p>Wir stellen die Bestätigung zum Antrag aus, Sie reichen den Antrag bei der KfW ein. Handwerker beauftragen Sie erst nach der Zusage der KfW.</p></div>
+      <div class="fstep right"><div class="fhead"><span class="sidx">02</span><span class="stitle">Förderung planen</span></div><p>Wir prüfen, ob Wohnen zulässig ist und planen Grundrisse und Energiekonzept so, dass Ihr Projekt die Förderbedingungen erfüllt.</p></div>
+      <div class="fstep left"><div class="fhead"><span class="sidx">03</span><span class="stitle">Antrag bei der KfW</span></div><p>Die Bestätigung zum Antrag stellt ein gelisteter Energieeffizienz-Experte aus. Das organisieren wir für Sie. Den Antrag bei der KfW stellen Sie selbst. Handwerker beauftragen Sie erst nach der Zusage der KfW.</p></div>
       <div class="fstep right"><div class="fhead"><span class="sidx">04</span><span class="stitle">Bauantrag &amp; Umbau</span></div><p>Wir planen die Nutzungsänderung, stellen den Bauantrag und bestätigen am Ende als Architekten die Umbaukosten für den Verwendungsnachweis.</p></div>
     </div>
     <div class="fziel fade"><span class="fziel-w" id="fzielW" role="img" aria-label="Zuschuss"><span class="fz-glas" aria-hidden="true">Zuschuss</span><span class="fz-farbe" aria-hidden="true">Zuschuss</span></span></div>
-    <p class="gstand fade">Stand Oktober 2026. Angaben ohne Gewähr, maßgeblich sind die Bedingungen der KfW zum Zuschuss 266 „Gewerbe zu Wohnen“.</p>
+    <p class="gstand fade">Stand Dezember 2026. Angaben ohne Gewähr, maßgeblich sind die Bedingungen der KfW zum Zuschuss 266 „Gewerbe zu Wohnen“.</p>
   </div>
 </section>
 
@@ -1206,7 +1214,7 @@ main:focus{outline:none}
     </div>
     <div class="fbot">
       <span>© 2026 jmr Architektur · Architekturbüro Maximilian Rudorf</span>
-      <span><a href="https://www.google.com/maps?cid=15554166909089199657" target="_blank" rel="noopener">Bewertungen bei Google</a> · <a href="../impressum.html" target="_blank" rel="noopener">Impressum</a> · <a href="../datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></span>
+      <span><a href="https://www.google.com/maps?cid=15554166909089199657" target="_blank" rel="noopener">Bewertungen bei Google</a> · <a href="../impressum.html" target="_blank" rel="noopener">Impressum</a> · <a href="../datenschutz.html" target="_blank" rel="noopener">Datenschutz</a> · <a href="#cookie-einstellungen" onclick="if(window.jmrConsent){window.jmrConsent.open();}return false;">Cookie-Einstellungen</a></span>
     </div>
   </div>
 </footer>
@@ -1522,6 +1530,9 @@ document.querySelectorAll('.res').forEach(c=>c.addEventListener('mousemove',e=>{
     opt.classList.add('aktiv'); opt.setAttribute('aria-pressed','true');
     var st=schrittEl(f); if(!st) return;
     var warn=st.querySelector('.qwarn'); if(warn) warn.hidden=true;
+    /* Hinweis zur gewaehlten Antwort zeigen, alle anderen dieses Schritts aus.
+       Die versteckten Felder fuers Lead-Tool bleiben unberuehrt. */
+    [].forEach.call(st.querySelectorAll('.qtipp'),function(t){ t.hidden=(t.getAttribute('data-fuer')!==opt.dataset.code); });
     var knopf=st.querySelector('.qnext');
     if(knopf && knopf.getAttribute('aria-disabled')==='true'){
       knopf.removeAttribute('aria-disabled');
@@ -1654,7 +1665,7 @@ document.querySelectorAll('.res').forEach(c=>c.addEventListener('mousemove',e=>{
 /* Spam-Schutz (Cloudflare Turnstile) erst laden, wenn jemand den Foerder-Check
    benutzt. Bis zum Absenden vergehen mindestens drei Klicks und die Kontaktdaten,
    das reicht fuer die unsichtbare Pruefung. Spart beim Seitenaufruf Ladezeit. */
-(function(){var box=document.getElementById('check'),geladen=false;if(!box)return;
+(function(){window.jmrTurnstileEigen=true;var box=document.getElementById('check'),geladen=false;if(!box)return;
  function laden(){if(geladen)return;geladen=true;
    ['pointerdown','keydown','focusin','touchstart'].forEach(function(t){box.removeEventListener(t,laden,true);});
    window.jmrTurnstileDa=function(){document.querySelectorAll('#check .cf-turnstile').forEach(function(el){if(!el.childElementCount)turnstile.render(el);});};

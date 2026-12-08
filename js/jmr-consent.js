@@ -47,7 +47,7 @@
         id: 'statistics',
         name: 'Statistik',
         required: false,
-        desc: 'Anonyme Auswertung der Nutzung mit Google Analytics und Microsoft Clarity: Seitenaufrufe, Verweildauer und Klicks sowie pseudonyme Sitzungsaufzeichnungen und Heatmaps (Maus- und Scroll-Verhalten; Inhalte von Formulareingaben werden dabei ausgeblendet). Hilft uns, die Website zu verbessern. Die IP-Adresse wird anonymisiert. Dabei werden Cookies gesetzt.'
+        desc: 'Pseudonyme Auswertung der Nutzung mit Google Analytics und Microsoft Clarity: Seitenaufrufe, Verweildauer und Klicks sowie Sitzungsaufzeichnungen und Heatmaps (Maus- und Scroll-Verhalten; Inhalte von Formulareingaben werden dabei ausgeblendet). Hilft uns, die Website zu verbessern. Dabei werden Cookies gesetzt.'
       },
       {
         id: 'marketing',
@@ -140,9 +140,14 @@
       s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
     })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('consent', 'grant');
+    /* Automatische Erfassung (Button-Texte, Seitenmetadaten) je Pixel abschalten,
+       bevor er initialisiert wird: gesendet werden nur die Ereignisse, die in der
+       Datenschutzerklaerung stehen. */
+    window.fbq('set', 'autoConfig', false, CONFIG.metaPixelId);
     window.fbq('init', CONFIG.metaPixelId);
     if (/^\d+$/.test(String(window.jmrMetaPixelZusatz || '')) &&
         String(window.jmrMetaPixelZusatz) !== CONFIG.metaPixelId) {
+      window.fbq('set', 'autoConfig', false, String(window.jmrMetaPixelZusatz));
       window.fbq('init', String(window.jmrMetaPixelZusatz));
     }
     window.fbq('track', 'PageView');
@@ -201,9 +206,30 @@
   function defaultState() { return { necessary: true, statistics: false, marketing: false }; }
   function currentState() { return readState() || defaultState(); }
 
+  /* Widerruf der Statistik: Clarity anhalten, Cookies von Google Analytics und
+     Clarity loeschen und die Seite neu laden, damit keine bereits geladenen
+     Skripte weiter senden (Art. 7 Abs. 3 DSGVO). */
+  function stopStatistik() {
+    if (typeof window.clarity === 'function') {
+      try { window.clarity('consent', false); } catch (e) {}
+    }
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (/^(_ga|_ga_.*|_gid|_gat.*|_clck|_clsk)$/.test(name)) {
+        document.cookie = name + '=; Max-Age=0; path=/';
+        document.cookie = name + '=; Max-Age=0; path=/; domain=.' + location.hostname;
+        document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
+      }
+    });
+  }
   function commit(state) {
     state.necessary = true;
+    var vorher = readState();
     saveState(state);
+    if (vorher && vorher.statistics && !state.statistics) {
+      stopStatistik();
+      if (ga4Configured || clarityLoaded) { location.reload(); return; }
+    }
     applyConsent(state);
     hideAll();
   }
