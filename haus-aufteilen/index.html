@@ -800,7 +800,7 @@ main:focus{outline:none}
           <span class="res-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/><path d="M12 12 5.6 18.4"/></svg></span>
           <h3>Miteigentums&shy;anteile</h3><span class="akk-x" aria-hidden="true">+</span>
         </summary>
-        <div class="akk-b"><p>Unser Vorschlag, aus den Flächen abgeleitet und begründet. Die Anteile sind der gesetzliche Schlüssel für die Kosten des Gemeinschafts&shy;eigentums, solange die Teilungserklärung nichts anderes regelt.</p></div>
+        <div class="akk-b"><p>Unser Vorschlag, aus den Flächen abgeleitet und begründet. Danach verteilen sich die Kosten des Gemeinschafts&shy;eigentums, wenn nichts anderes geregelt ist.</p></div>
       </details>
       <details class="res fade akk" open>
         <summary>
@@ -1121,19 +1121,19 @@ document.querySelectorAll('.res').forEach(c=>c.addEventListener('mousemove',e=>{
   function hoeheAngleichen(){
     if(!kasten) return;
     kasten.style.minHeight='';
-    /* Auf dem Handy wird auch der Kontaktschritt mitgemessen: Die vier
-       Schritte liegen dort dicht beieinander, und mit ihm zusammen steht
-       der Kasten ueber den ganzen Weg still. Am Rechner bleibt er aussen
-       vor, das Formular ist dort deutlich hoeher und wuerde unter den
-       drei Fragen eine Bildschirmlaenge Leerraum lassen. */
+    /* Der Kontaktschritt zaehlt nur auf dem Handy mit, und nur wenn er
+       hoechstens 8 px hoeher ist als die laengste Frage. Sonst entsteht
+       unter den Fragen Leerraum, auf schmalen Geraeten bis 250 px
+       (22.12.2026). */
     var handy = !!(window.matchMedia && window.matchMedia('(max-width:700px)').matches);
     var merk=steps.map(function(s){ return s.hidden; });
-    var max=0;
+    var max=0, kontakt=0;
     steps.forEach(function(s){
-      if(!handy && +s.dataset.step===4) return;
       steps.forEach(function(a){ a.hidden = (a!==s); });
-      max=Math.max(max,s.offsetHeight);
+      if(+s.dataset.step===4) kontakt=s.offsetHeight;
+      else max=Math.max(max,s.offsetHeight);
     });
+    if(handy && kontakt-max<=8) max=Math.max(max,kontakt);
     steps.forEach(function(s,i){ s.hidden=merk[i]; });
     if(max) kasten.style.minHeight=max+'px';
   }
