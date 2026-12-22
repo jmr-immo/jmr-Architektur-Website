@@ -53,25 +53,25 @@
     <span class="kicker">Ratgeber</span>
     <h1>Bauen im Bestand, <span class="rot">verständlich erklärt.</span></h1>
     <p class="r-lead">Was im Saarland und in der Pfalz gilt, bevor Sie kaufen, umbauen oder vermieten. Mit echten Zahlen und Fällen aus unserer Arbeit.</p>
-    <div class="filter" role="group" aria-label="Artikel filtern"><button type="button" data-filter="alle" aria-pressed="true">Alle Artikel<span class="zahl">5</span></button><button type="button" data-filter="eigentuemer" aria-pressed="false">Eigentümer &amp; Bauherren<span class="zahl">5</span></button><button type="button" data-filter="investoren" aria-pressed="false">Käufer &amp; Investoren<span class="zahl">5</span></button></div>
+    <div class="filter" role="group" aria-label="Artikel filtern"><button type="button" data-filter="alle" aria-pressed="true">Alle Artikel<span class="zahl">5</span></button><button type="button" data-filter="dach" aria-pressed="false">Dachausbau<span class="zahl">3</span></button><button type="button" data-filter="umnutzung" aria-pressed="false">Umnutzung &amp; Wohnungen<span class="zahl">3</span></button><button type="button" data-filter="anbau" aria-pressed="false">Anbau &amp; Garage<span class="zahl">1</span></button><button type="button" data-filter="foerderung" aria-pressed="false">Förderung &amp; Kosten<span class="zahl">1</span></button></div>
   </div>
 </header>
 <section class="liste">
   <div class="container">
     <div class="raster" id="raster">
-    <a class="karte" href="landesbauordnung-saarland-2026.html" data-gruppen="eigentuemer investoren">
-      <span class="k-bild"><img src="bilder/landesbauordnung-saarland-2026-klein.jpg?v=fc0df7ee" alt="" width="600" height="400" loading="lazy" decoding="async"></span>
+    <a class="karte" href="landesbauordnung-saarland-2026.html" data-themen="anbau umnutzung dach">
+      <span class="k-bild"><img src="bilder/landesbauordnung-saarland-2026-klein.jpg?v=5cf4e464" alt="" width="600" height="400" loading="lazy" decoding="async"></span>
       <h3>Neue Landesbauordnung im Saarland: Was einfacher wird und welches Risiko jetzt bei Ihnen liegt</h3>
-    </a><a class="karte" href="ferienwohnung-genehmigung.html" data-gruppen="investoren eigentuemer">
+    </a><a class="karte" href="ferienwohnung-genehmigung.html" data-themen="umnutzung">
       <span class="k-bild"><img src="bilder/ferienwohnung-genehmigung-klein.jpg?v=de5acd8e" alt="" width="600" height="400" loading="lazy" decoding="async"></span>
       <h3>Ferienwohnung statt Mieter: Warum das Bauamt bei der Kurzzeitvermietung mitredet</h3>
-    </a><a class="karte" href="zweiter-rettungsweg-dachgeschoss.html" data-gruppen="eigentuemer investoren">
+    </a><a class="karte" href="zweiter-rettungsweg-dachgeschoss.html" data-themen="dach">
       <span class="k-bild"><img src="bilder/zweiter-rettungsweg-dachgeschoss-klein.jpg?v=530e5d89" alt="" width="600" height="400" loading="lazy" decoding="async"></span>
       <h3>Zweiter Rettungsweg im Dachgeschoss: Wann das Fenster reicht und wann nicht</h3>
-    </a><a class="karte" href="gewerbe-zu-wohnen-kfw-266.html" data-gruppen="investoren eigentuemer">
+    </a><a class="karte" href="gewerbe-zu-wohnen-kfw-266.html" data-themen="umnutzung foerderung">
       <span class="k-bild"><img src="bilder/gewerbe-zu-wohnen-kfw-266-klein.jpg?v=f407f395" alt="" width="600" height="400" loading="lazy" decoding="async"></span>
       <h3>Gewerbe zu Wohnraum: Bis zu 30.000 Euro Zuschuss je Wohnung, aber nur noch 2026</h3>
-    </a><a class="karte" href="gaube-trotz-verbot-bebauungsplan.html" data-gruppen="eigentuemer investoren">
+    </a><a class="karte" href="gaube-trotz-verbot-bebauungsplan.html" data-themen="dach">
       <span class="k-bild"><img src="bilder/gaube-trotz-verbot-bebauungsplan-klein.jpg?v=f669e937" alt="" width="600" height="400" loading="lazy" decoding="async"></span>
       <h3>„Dachaufbauten sind unzulässig“: Wann Sie trotzdem eine Gaube bekommen können</h3>
     </a>
@@ -83,10 +83,10 @@
 <script>
 (function(){var kn=[].slice.call(document.querySelectorAll('[data-filter]')),ka=[].slice.call(document.querySelectorAll('#raster .karte'));
 function setze(f){kn.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.filter===f))});
-ka.forEach(function(k){k.hidden=f!=='alle'&&k.dataset.gruppen.split(' ').indexOf(f)<0});
-try{sessionStorage.setItem('jmr-ratgeber-filter',f)}catch(_){}}
+ka.forEach(function(k){k.hidden=f!=='alle'&&k.dataset.themen.split(' ').indexOf(f)<0});
+try{sessionStorage.setItem('jmr-ratgeber-thema',f)}catch(_){}}
 kn.forEach(function(b){b.addEventListener('click',function(){setze(b.dataset.filter);if(b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'})})});
-try{var f=sessionStorage.getItem('jmr-ratgeber-filter');if(f&&f!=='alle')setze(f)}catch(_){}})();
+try{var f=sessionStorage.getItem('jmr-ratgeber-thema');if(f&&f!=='alle'&&kn.some(function(b){return b.dataset.filter===f}))setze(f)}catch(_){}})();
 </script>
 <footer class="footer">
   <div class="container">
