@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png">
 <title>KfW 266: Bis zu 30.000 € Zuschuss pro Wohnung · Gewerbe zu Wohnen · jmr Architektur</title>
-<meta name="description" content="Laden, Büro oder Praxis zu Wohnungen umbauen: Die KfW zahlt 30 Prozent der förderfähigen Umbaukosten, bis zu 30.000 € je Wohnung. Anträge nur bis 31.12.2026. Förder-Check in einer Minute.">
+<meta name="description" content="Laden, Büro oder Praxis zu Wohnungen umbauen: Die KfW zahlt 30 Prozent der förderfähigen Umbaukosten, bis zu 30.000 € je Wohnung (Merkblatt Stand 07/2026). Das Programm läuft 2027 weiter. Förder-Check in einer Minute.">
 <link rel="canonical" href="https://jmr-architektur.de/gewerbe-zu-wohnen/">
 <meta name="robots" content="noindex, follow">
 <meta name="geo.region" content="DE-SL">
@@ -30,14 +30,14 @@
 <meta property="og:url" content="https://jmr-architektur.de/gewerbe-zu-wohnen/">
 <meta property="og:site_name" content="jmr Architektur">
 <meta property="og:title" content="Bis zu 30.000 € Zuschuss je Wohnung · KfW 266 Gewerbe zu Wohnen">
-<meta property="og:description" content="Laden, Büro oder Praxis zu Wohnungen umbauen und 30 Prozent der förderfähigen Umbaukosten als Zuschuss erhalten. Anträge nur bis 31.12.2026.">
+<meta property="og:description" content="Laden, Büro oder Praxis zu Wohnungen umbauen und 30 Prozent der förderfähigen Umbaukosten als Zuschuss erhalten (Merkblatt Stand 07/2026). Das Programm läuft 2027 weiter.">
 <meta property="og:image" content="https://jmr-architektur.de/img/og-bild.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gewerbe zu Wohnen, jmr Architektur">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KfW 266 Gewerbe zu Wohnen · jmr Architektur">
-<meta name="twitter:description" content="Bis zu 30.000 € Zuschuss je neuer Wohnung. Anträge nur bis 31.12.2026.">
+<meta name="twitter:description" content="Bis zu 30.000 € Zuschuss je neuer Wohnung (Merkblatt Stand 07/2026). Das Programm läuft 2027 weiter.">
 <meta name="twitter:image" content="https://jmr-architektur.de/img/og-bild.jpg">
 <style>
 @font-face{font-family:'Inter';src:url('../fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
@@ -705,26 +705,18 @@ main:focus{outline:none}
 @keyframes gskizze{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.gh1 .skizze path{animation:none;stroke-dashoffset:0}}
 
-/* Frist im Hero */
+/* Hinweis im Hero: Programm laeuft 2027 weiter */
 .lhero .hero-lead .fett{color:#F7F5F0;font-weight:700}
-.frist{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.5rem;margin-top:1.6rem;padding:1rem 1.5rem 1.05rem 1.15rem;border-radius:16px;
+.weiter27{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin-top:1.6rem;padding:1rem 1.5rem 1.05rem 1.15rem;border-radius:16px;
   background:linear-gradient(100deg,rgba(225,98,61,.30),rgba(225,98,61,.12));border:1.5px solid rgba(240,140,105,.75);
-  box-shadow:0 18px 40px -22px rgba(225,98,61,.75);animation:fglow 2.6s ease-in-out infinite}
-/* Blickfang: "Nur noch X Tage möglich!", Zahl gross in Terrakotta, zaehlt taeglich herunter.
-   Im HTML steht "wenige", damit ohne Skript keine falsche Zahl erscheint. */
-.frist .fkopf{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15em .3em;font-family:var(--disp);font-weight:700;font-size:clamp(1.7rem,2.5vw,2.15rem);line-height:1.1;letter-spacing:-.02em;color:#F7F5F0}
-.frist .fz{font-size:1.45em;line-height:.9;letter-spacing:-.04em;color:#EC6A42;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(225,98,61,.45)}
-.frist .fsub{font-size:.92rem;line-height:1.35;color:#F0B9A5}
-.frist .f-plus{display:none}
-@keyframes fglow{0%,100%{box-shadow:0 18px 40px -22px rgba(225,98,61,.75),0 0 0 0 rgba(240,140,105,0)}50%{box-shadow:0 18px 40px -22px rgba(225,98,61,.75),0 0 0 5px rgba(240,140,105,.16)}}
+  box-shadow:0 18px 40px -22px rgba(225,98,61,.75)}
+.weiter27 .wkopf{font-family:var(--disp);font-weight:700;font-size:clamp(1.45rem,2vw,1.75rem);line-height:1.15;letter-spacing:-.02em;color:#F7F5F0}
+.weiter27 .wsub{font-size:.92rem;line-height:1.4;color:#F0B9A5}
 @media(max-width:700px){
-  .frist{margin-top:1rem;align-items:center;text-align:center;gap:.4rem;padding:.8rem .5rem .85rem;width:100%;max-width:380px}
-  .frist .fkopf{justify-content:center;gap:.15em .25em;font-size:clamp(1.1rem,5.9vw,1.6rem)}
-  /* Handy: Komma statt "und", Zusatzzeile ab 360 px einzeilig (darunter darf sie umbrechen) */
-  .frist .fsub{font-size:clamp(.66rem,3vw,.8rem)}
-  .frist .f-und{display:none}.frist .f-plus{display:inline}
+  .weiter27{margin-top:1rem;align-items:center;text-align:center;gap:.35rem;padding:.8rem .7rem .85rem;width:100%;max-width:380px}
+  .weiter27 .wkopf{font-size:clamp(1.05rem,5.4vw,1.45rem)}
+  .weiter27 .wsub{font-size:clamp(.74rem,3.2vw,.84rem)}
 }
-@media(prefers-reduced-motion:reduce){.frist{animation:none}}
 
 /* Zahlenband */
 .gzahlen{background:var(--bg-2);border-bottom:1px solid var(--line);padding:0}
@@ -961,7 +953,7 @@ main:focus{outline:none}
         <span class="kicker">Förderung zur Umnutzung von Gewerbe zu Wohnraum</span>
         <h1 class="gh1"><span class="z z-leicht">Bis zu</span><span class="z"><span class="mark">30.000&nbsp;€ Zuschuss<svg class="skizze" viewBox="0 0 300 30" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 11.3C55 9.5 115 10.9 175 9.9C225 9.1 265 10.7 295 9.2"/></svg></span></span><span class="z z-leicht">pro Wohnung.</span></h1>
         <p class="hero-lead">Beantworten Sie drei kurze Fragen zu Ihrem Objekt. Wir melden uns bei Ihnen und planen mit Ihnen den Weg zur Förderung.<br><strong class="fett">Kostenlos und unverbindlich.</strong></p>
-        <div class="frist" id="frist" role="note"><b class="fkopf">Nur noch <span class="fz" id="fristZahl">wenige</span> <span id="fristWort">Tage</span> möglich!</b><span class="fsub">Anträge nur bis 31.12.2026<span class="f-und"> und</span><span class="f-plus">,</span> solange Fördermittel da sind.</span></div>
+        <div class="weiter27" role="note"><b class="wkopf">Förderung läuft 2027 weiter</b><span class="wsub">Anträge, solange Haushaltsmittel vorhanden sind.<br>Beträge nach KfW-Merkblatt, Stand 07/2026.</span></div>
         <a class="gpill" href="https://www.google.com/maps?cid=15554166909089199657" target="_blank" rel="noopener" aria-label="5,0 von 5 Sternen bei Google, Bewertungen auf Google ansehen"><span class="gsterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><b>5,0</b><span>bei Google · <span class="lk">5 Bewertungen</span></span></a>
       </div>
 
@@ -1158,7 +1150,7 @@ main:focus{outline:none}
         <div class="fcard lead">
           <div class="ftop"><span class="fno">KfW 266 · Zuschuss</span></div>
           <div class="fbig">bis 30.000&nbsp;€</div>
-          <div class="fsub">je neuer Wohneinheit, das sind 30 Prozent von höchstens 100.000&nbsp;€ förderfähigen Kosten als direkter Zuschuss. Für neuen Wohnraum aus bestehender Gewerbefläche. Der Zuschuss ist befristet. Anträge sind längstens bis 31.&nbsp;Dezember 2026 möglich und nur, solange Haushaltsmittel verfügbar sind.</div>
+          <div class="fsub">je neuer Wohneinheit, das sind 30 Prozent von höchstens 100.000&nbsp;€ förderfähigen Kosten als direkter Zuschuss (Merkblatt Stand 07/2026). Für neuen Wohnraum aus bestehender Gewerbefläche. Das Programm läuft 2027 weiter. Ob sich die Bedingungen ändern, ist noch nicht bekannt. Anträge sind möglich, solange Haushaltsmittel vorhanden sind.</div>
         </div>
         <div class="fcard alt">
           <div class="ftop"><span class="fno">KfW 261 · Kredit</span></div>
@@ -1167,7 +1159,7 @@ main:focus{outline:none}
         </div>
       </div>
     </div>
-    <p class="fnote fnote-center">Stand Dezember 2026. Angaben ohne Gewähr, maßgeblich sind die Bedingungen&nbsp;der&nbsp;KfW. Ob, in welcher Höhe und in welcher Kombination eine Förderung möglich ist, hängt vom Einzelfall ab.</p>
+    <p class="fnote fnote-center">Stand Dezember 2026, KfW 266 nach dem Merkblatt Stand 07/2026. Angaben ohne Gewähr, maßgeblich sind die Bedingungen&nbsp;der&nbsp;KfW. Ob, in welcher Höhe und in welcher Kombination eine Förderung möglich ist, hängt vom Einzelfall ab.</p>
   </div>
 </section>
 
@@ -1183,7 +1175,7 @@ main:focus{outline:none}
       <div class="fstep right"><div class="fhead"><span class="sidx">04</span><span class="stitle">Bauantrag &amp; Umbau</span></div><p>Wir planen die Nutzungsänderung, stellen den Bauantrag und bestätigen am Ende als Architekten die Umbaukosten für den Verwendungsnachweis.</p></div>
     </div>
     <div class="fziel fade"><span class="fziel-w" id="fzielW" role="img" aria-label="Zuschuss"><span class="fz-glas" aria-hidden="true">Zuschuss</span><span class="fz-farbe" aria-hidden="true">Zuschuss</span></span></div>
-    <p class="gstand fade">Stand Dezember 2026. Angaben ohne Gewähr, maßgeblich sind die Bedingungen der KfW zum Zuschuss 266 „Gewerbe zu Wohnen“.</p>
+    <p class="gstand fade">Stand Dezember 2026, Beträge nach dem Merkblatt Stand 07/2026. Angaben ohne Gewähr, maßgeblich sind die Bedingungen der KfW zum Zuschuss 266 „Gewerbe zu Wohnen“.</p>
   </div>
 </section>
 
@@ -1660,7 +1652,7 @@ document.querySelectorAll('.res').forEach(c=>c.addEventListener('mousemove',e=>{
 </script>
 <script>
 /* ------------------------------------------------------------------
-   Nur auf dieser Seite: Frist, Rechner, Vorher/Nachher, Herkunft
+   Nur auf dieser Seite: Rechner, Vorher/Nachher, Herkunft
    ------------------------------------------------------------------ */
 /* Spam-Schutz (Cloudflare Turnstile) erst laden, wenn jemand den Foerder-Check
    benutzt. Bis zum Absenden vergehen mindestens drei Klicks und die Kontaktdaten,
@@ -1673,15 +1665,6 @@ document.querySelectorAll('.res').forEach(c=>c.addEventListener('mousemove',e=>{
  ['pointerdown','keydown','focusin','touchstart'].forEach(function(t){box.addEventListener(t,laden,{capture:true,passive:true});});})();
 
 (function(){
-  /* Resttage bis Antragsschluss 31.12.2026, Ende des Tages, deutsche Zeit.
-     Nach Ablauf verschwindet die Kapsel. */
-  var z=document.getElementById('fristZahl'),w=document.getElementById('fristWort'),box=document.getElementById('frist');
-  if(z&&box){
-    var tage=Math.ceil((new Date('2027-01-01T00:00:00+01:00').getTime()-Date.now())/86400000);
-    if(tage<1) box.style.display='none';
-    else { z.textContent=tage; if(w) w.textContent=(tage===1?'Tag':'Tage'); }
-  }
-
   /* Rechner: 30 Prozent der Umbaukosten, je Wohnung hoechstens 100.000 Euro
      foerderfaehig, insgesamt hoechstens 300.000 Euro Zuschuss. */
   var rWe=document.getElementById('rWe'),rK=document.getElementById('rK');
